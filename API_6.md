@@ -114,7 +114,7 @@
 
 <h3 style="font-family:roboto;"> Aprendizados Efetivos</h3>
 <p align="justify" style="font-family:roboto;">
-  Durante o desenvolvimento do projeto Synthesi, pude consolidar e expandir drasticamente meus conhecimentos em tecnologias fundamentais como <b>Django</b>, <b>bancos de dados</b> e <b>React</b>. O projeto representou uma oportunidade ímpar para aprofundar minha base full-stack, enfrentando desafios reais de modelagem, arquitetura de software e construção de interfaces escaláveis.
+  Durante o desenvolvimento do projeto IAzimute, pude consolidar e expandir drasticamente meus conhecimentos em tecnologias fundamentais como <b>Django</b>, <b>bancos de dados</b> e <b>React</b>. O projeto representou uma oportunidade ímpar para aprofundar minha base full-stack, enfrentando desafios reais de modelagem, arquitetura de software e construção de interfaces escaláveis.
   <br><br>
   Além disso, o projeto me permitiu crescer profundamente na área de pesquisa e aplicação de modelos de inteligência artificial e aprendizagem de máquina. Estudei a fundo arquiteturas de sistemas <b>RAG (Retrieval-Augmented Generation)</b>, o que me proporcionou uma visão prática muito mais madura sobre a recuperação de contexto em grandes massas textuais. 
   <br><br>
