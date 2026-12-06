@@ -90,25 +90,33 @@
   
 <h2 style="font-family:roboto;"> Atribuições como Desenvolvedor Back-end</h2>
 <p align="justify" style="font-family:roboto;"> 
-  No Back-end do projeto Synthesi, fui responsável pela pesquisa, arquitetura e aplicação do sistema de busca semântica utilizando a extensão de vetores do PostgreSQL (pgvector). Desenvolvi o motor de busca por aproximação de cossenos, integrando modelos de linguagem locais com Llama.cpp para a geração de <i>embeddings</i> tanto nos documentos quanto nas consultas enviadas ao servidor.
+  No Back-end do projeto Synthesi, atuei na pesquisa e definição da arquitetura de IA para a busca semântica. Na Sprint 1, comparei alternativas de modelos de <i>embedding</i>, avaliando seus prós e contras e buscando equilibrar qualidade em português com bom desempenho em CPUs, para viabilizar a execução local.
   <br><br>
-  Além disso, estruturei os serviços de listagem e busca básica de documentos, implementei o fluxo de edição com controle de acesso para assegurar que apenas operadores de alto nível pudessem alterá-los, e apliquei as regras de autorização e segurança em todas as rotas do back-end, garantindo o encapsulamento, a robustez e a modularidade da aplicação.
+  Desenvolvi o serviço de indexação de documentos: ele valida o formato do arquivo antes de processá-lo, extrai o texto de documentos PDF e DOC/DOCX e o divide em <i>chunks</i>. O conteúdo extraído atende às etapas de identificação de tags do arquivo, definição do setor e geração de <i>embeddings</i> para a busca semântica.
+  <br><br>
+  Também modelei o armazenamento dos <i>chunks</i> na tabela <code>documento_chunk</code>, relacionando cada trecho ao documento e registrando sua página, conteúdo e vetor de 256 dimensões. Implementei a busca semântica vetorizando a pergunta do usuário com o prefixo exigido pelo modelo e consultando, via <strong>pgvector</strong>, os trechos mais próximos por distância de cosseno. A resposta inclui os trechos relevantes e seus documentos; quando não há conteúdo suficientemente próximo, o sistema não fornece uma resposta.
+  <br><br>
+  Também implementei serviços de listagem e busca básica de documentos, funcionalidades de edição — como alteração de nome e setor — e a verificação do aceite dos termos de uso. Usuários que ainda não aceitaram os termos ficam impedidos de utilizar o sistema até fazê-lo.
 </p>
 <details>
   <summary style="font-family:roboto; cursor: pointer; font-weight: bold; padding: 4px 0;">Visualizar Detalhes Técnicos e Implementação do VectorService</summary>
   <br>
   
-  <h4 style="margin-bottom: 8px; font-family:roboto;">Arquitetura de Processamento e Busca Semântica</h4>
+  <h4 style="margin-bottom: 8px; font-family:roboto;">Pesquisa e Decisão de Arquitetura (Sprint 1)</h4>
   <p align="justify" style="font-family:roboto; margin-top: 0;">
-    O trecho de código acima demonstra a implementação central da pipeline de inteligência documental do projeto <strong>Synthesi</strong>. A classe <code>VectorService</code> gerencia o ciclo completo de ingestão e recuperação de documentos em formatos complexos (PDF e DOCX), aplicando <em>chunking</em> inteligente baseado em Markdown e conversão vetorial por meio de modelos locais no Ollama.
+    A escolha do modelo de <i>embedding</i> considerou a qualidade das representações em português e o custo de execução em CPU, além dos prós e contras das alternativas pesquisadas. A arquitetura adotada permite gerar vetores localmente e armazená-los no PostgreSQL com <strong>pgvector</strong>.
   </p>
 
-  <h5 style="margin-bottom: 8px; font-family:roboto;">Principais Responsabilidades Técnicas</h5>
+  <h4 style="margin-bottom: 8px; font-family:roboto;">Indexação e Armazenamento</h4>
+  <p align="justify" style="font-family:roboto; margin-top: 0;">
+    O serviço verifica se o arquivo está em um formato aceito antes de iniciar a extração. Em seguida, extrai e segmenta o texto em <i>chunks</i>, que podem ser utilizados pelas etapas de tags, setor e indexação vetorial. Cada registro em <code>documento_chunk</code> guarda o documento relacionado, a página de origem, o conteúdo e seu <i>embedding</i> de 256 dimensões. A tabela possui índice por documento e página e, quando <strong>pgvector</strong> está disponível, índice HNSW configurado para operadores de distância de cosseno.
+  </p>
+
+  <h4 style="margin-bottom: 8px; font-family:roboto;">Busca Semântica</h4>
   <ul style="font-family:roboto; line-height: 1.6;">
-    <li><strong>Extração Multimodal de Documentos:</strong> Utiliza <code>pymupdf4llm</code> e <code>pymupdf</code> para converter o layout de arquivos PDF em estruturas textuais limpas, acionando o OCR via <code>pytesseract</code> com suporte multilíngue em páginas digitalizadas de baixa qualidade.</li>
-    <li><strong>Geração de Embeddings:</strong> Comunicação integrada com o Ollama para a vetorização de trechos textuais e consultas em espaços de 768 dimensões, utilizando prefixos distintos para otimizar a indexação (<code>search_document</code> e <code>search_query</code>).</li>
-    <li><strong>Persistência Eficiente:</strong> Estrutura o armazenamento em lote (<em>bulk create</em>) transacional utilizando o ecossistema do Django para gravar os <em>chunks</em> diretamente no banco de dados relacional.</li>
-    <li><strong>Busca Híbrida e Vetorial:</strong> Implementa consultas avançadas combinando a distância de cossenos (<code>CosineDistance</code>) da extensão <strong>pgvector</strong> do PostgreSQL com filtros de correspondência literal de texto, garantindo alta precisão na recuperação semântica de dados.</li>
+    <li><strong>Vetorização da consulta:</strong> A pergunta do usuário recebe o prefixo definido pelo modelo antes da geração do vetor.</li>
+    <li><strong>Recuperação por similaridade:</strong> O vetor da consulta é comparado aos vetores armazenados com distância de cosseno no <strong>pgvector</strong>, recuperando os <i>chunks</i> mais próximos e seus documentos.</li>
+    <li><strong>Resposta baseada em contexto:</strong> Se não houver trecho suficientemente próximo da consulta, o sistema não apresenta uma resposta sem suporte nos documentos indexados.</li>
   </ul>
 </details>
 
