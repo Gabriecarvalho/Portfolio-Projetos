@@ -6,7 +6,7 @@ Trabalho de graduação na modalidade Portfólio dos projetos realizados utiliza
 
 ## Autor 👔
 
-Meu nome é Gabriel Carvalho Silva, tenho 22 anos e estou cursando Análise e Desenvolvimento de Sistemas na [FATEC São José dos Campos - Prof. Jessen Vidal](https://fatecsjc-prd.azurewebsites.net/).
+Meu nome é Gabriel Carvalho Silva, tenho 22 anos e curso graduação em Banco de dados na [FATEC São José dos Campos - Prof. Jessen Vidal](https://fatecsjc-prd.azurewebsites.net/).Escolhi a FATEC em busca de uma formação sólida e orientada à prática, fortalecendo minha base para atuar na área de tecnologia.
 
 Atualmente, foco meu desenvolvimento como desenvolvedor Full-Stack, com forte inclinação para engenharia de dados. Durante minha graduação, tive a oportunidade de aplicar conceitos teóricos em soluções reais para empresas parceiras, utilizando metodologias ágeis para entrega de valor contínuo.
 
