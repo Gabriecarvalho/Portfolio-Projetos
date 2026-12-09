@@ -1,6 +1,7 @@
 <html>
 <body>
  <h1 align="center"> API 6º Semestre(Banco de dados) - 02/2026</h1>
+<p align="center"><a href="https://github.com/SQLutionsFATEC/API-6-Semestre">Link para repositório</a></p>
 <h1 align="center"> 
 <a href="https://github.com/SQLutionsFATEC/API-6-Semestre"><img src="https://img.shields.io/badge/GitHub-Repositório Projeto-181717?style=for-the-badge&logo=github"></a>
 </h1>
